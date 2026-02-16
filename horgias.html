@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fran">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="colonn.css">
+</head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-3 bg-dark text-white min-vh-100 p-3">
+            <h3 class="text-center">Fitness Tracker</h3>
+            <hr>
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="#">Dashboard</a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="#">Activités</a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="#">Objectifs</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 p-4">
+
+            <h2 class="mb-4">Tableau de Bord</h2>
+
+            <!-- Cards statistiques -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow text-center">
+                        <div class="card-body">
+                            <h5>Calories Aujourd’hui</h5>
+                            <h3 class="text-danger">850 kcal</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow text-center">
+                        <div class="card-body">
+                            <h5>Temps d'entraînement</h5>
+                            <h3 class="text-primary">90 min</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow text-center">
+                        <div class="card-body">
+                            <h5>Objectif hebdomadaire</h5>
+                            <h3 class="text-success">70%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card shadow p-3">
+                        <h5>Calories brûlées (Semaine)</h5>
+                        <canvas id="calorieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow p-3">
+                        <h5>Activités</h5>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau des activités -->
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="mb-3">Historique des Activités</h5>
+
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Activité</th>
+                                <th>Durée</th>
+                                <th>Calories</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15/02/2026</td>
+                                <td>Course</td>
+                                <td>30 min</td>
+                                <td>300 kcal</td>
+                            </tr>
+                            <tr>
+                                <td>14/02/2026</td>
+                                <td>Musculation</td>
+                                <td>45 min</td>
+                                <td>400 kcal</td>
+                            </tr>
+                            <tr>
+                                <td>13/02/2026</td>
+                                <td>Marche</td>
+                                <td>60 min</td>
+                                <td>250 kcal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Script Graphiques -->
+<script>
+    // Graphique Calories
+    const ctx1 = document.getElementById('calorieChart');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+            datasets: [{
+                label: 'Calories',
+                data: [500, 700, 600, 800, 650, 900, 750],
+                backgroundColor: 'rgba(255, 99, 132, 0.6)'
+            }]
+        }
+    });
+
+    // Graphique Activités
+    const ctx2 = document.getElementById('activityChart');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Course', 'Musculation', 'Marche'],
+            datasets: [{
+                data: [40, 35, 25],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.6)',
+                    'rgba(75, 192, 192, 0.6)',
+                    'rgba(255, 206, 86, 0.6)'
+                ]
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
+
+    
+<body>
+
